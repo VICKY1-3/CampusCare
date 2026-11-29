@@ -6,16 +6,25 @@
 
     <title>{% block title %}CampusCare | College Complaints{% endblock %}</title>
 
+    <!-- Modern SaaS Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
     <link href="{{ url_for('static', filename='css/style.css') }}"
           rel="stylesheet">
+
+    <!-- Classic SaaS Polish & Animations -->
+    <link href="{{ url_for('static', filename='css/modern-ui.css') }}"
+          rel="stylesheet">
 </head>
 
 <body class="campus-body">
 
-<nav class="navbar navbar-expand-lg campus-navbar">
+<nav class="navbar navbar-expand-lg campus-navbar navbar-glass">
     <div class="container">
         <a class="navbar-brand campus-brand" href="{{ url_for('index') }}">
             <span class="brand-icon">
@@ -33,7 +42,6 @@
 
         {% if session.get('user_id') %}
         <div class="d-flex align-items-center gap-3">
-            <!-- Dark Mode Toggle Button -->
             <button type="button" id="darkModeToggle" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 d-flex align-items-center gap-2" title="Toggle Dark/Light Mode">
                 <span id="darkModeIcon">🌙</span> <span id="darkModeText" class="small fw-semibold">Dark</span>
             </button>
@@ -43,8 +51,8 @@
                 <span class="user-role badge rounded-pill text-bg-light border">{{ session.get('role')|title }}</span>
             </div>
 
-            <a class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-1 fw-semibold" href="{{ url_for('logout') }}">
-                Logout <span aria-hidden="true">↗</span>
+            <a class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-1 fw-semibold btn-arrow" href="{{ url_for('logout') }}">
+                Logout <span class="arrow" aria-hidden="true">↗</span>
             </a>
         </div>
         {% endif %}
@@ -53,15 +61,25 @@
 
 <main class="container campus-main">
 
-    {% for message in get_flashed_messages() %}
-        <div class="alert alert-info campus-alert alert-dismissible fade show"
-             role="alert">
-            <span class="me-2" aria-hidden="true">ⓘ</span>
-            {{ message }}
-            <button type="button" class="btn-close"
-                    data-bs-dismiss="alert" aria-label="Close"></button>
+    <!-- Floating Bottom-Right Glassmorphic Toasts -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="campus-toast-stack" id="campusToastStack" aria-live="polite" aria-atomic="true">
+        {% for category, message in messages %}
+        <div class="campus-toast campus-toast-{{ category if category in ['success', 'danger', 'warning', 'info'] else 'info' }}" role="status">
+            <div class="campus-toast-body">
+                <span class="campus-toast-icon" aria-hidden="true">
+                    {% if category == 'success' %}✓{% elif category == 'danger' %}!{% elif category == 'warning' %}⚠{% else %}ⓘ{% endif %}
+                </span>
+                <div class="campus-toast-msg">{{ message }}</div>
+                <button type="button" class="btn-close btn-close-sm ms-2" data-toast-close aria-label="Close"></button>
+            </div>
+            <div class="campus-toast-progress"></div>
         </div>
-    {% endfor %}
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
 
     {% block content %}{% endblock %}
 
@@ -228,6 +246,7 @@ document.addEventListener("DOMContentLoaded", function () {
     applyAdminFilters();
 });
 </script>
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const toggleBtn = document.getElementById("darkModeToggle");
@@ -251,6 +270,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function updateToggleUI(theme) {
+        if (!iconSpan || !textSpan) return;
         if (theme === "dark") {
             iconSpan.textContent = "☀️";
             textSpan.textContent = "Light";
@@ -261,6 +281,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 </script>
+
+<!-- Modern UI Micro-Interactions & Counters -->
+<script src="{{ url_for('static', filename='js/modern-ui.js') }}"></script>
 
 </body>
 </html>

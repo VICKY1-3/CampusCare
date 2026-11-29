@@ -1,3 +1,4 @@
+```html
 {% extends "base.html" %}
 
 {% block title %}Student Dashboard | CampusCare{% endblock %}
@@ -24,42 +25,42 @@
 <!-- Summary cards -->
 <div class="row g-3 mb-4">
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-blue">▤</div>
             <p class="summary-label">Total Complaints</p>
-            <h2 class="summary-number">{{ complaints|length }}</h2>
+            <h2 class="summary-number kpi-value">{{ complaints|length }}</h2>
             <p class="summary-note">All submitted complaints</p>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-amber">◷</div>
             <p class="summary-label">Submitted</p>
-            <h2 class="summary-number">
+            <h2 class="summary-number kpi-value">
                 {{ complaints|selectattr('status', 'equalto', 'Submitted')|list|length }}
             </h2>
             <p class="summary-note">Awaiting action</p>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-purple">↻</div>
             <p class="summary-label">In Progress</p>
-            <h2 class="summary-number">
+            <h2 class="summary-number kpi-value">
                 {{ complaints|selectattr('status', 'equalto', 'In Progress')|list|length }}
             </h2>
             <p class="summary-note">Being handled</p>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-green">✓</div>
             <p class="summary-label">Resolved</p>
-            <h2 class="summary-number">
+            <h2 class="summary-number kpi-value">
                 {{ complaints|selectattr('status', 'equalto', 'Resolved')|list|length }}
             </h2>
             <p class="summary-note">Successfully resolved</p>
@@ -77,7 +78,7 @@
             <p class="text-muted mb-0">View your submissions and current status.</p>
         </div>
 
-        <span class="total-pill" id="complaintCount">
+        <span class="total-pill ref-code" id="complaintCount">
             {{ complaints|length }} total
         </span>
     </div>
@@ -127,11 +128,11 @@
         </button>
     </div>
 
-    <div class="filter-chips" role="group" aria-label="Quick status filters">
-        <button type="button" class="filter-chip active" data-chip-status="">All</button>
-        <button type="button" class="filter-chip" data-chip-status="Submitted">Submitted</button>
-        <button type="button" class="filter-chip" data-chip-status="In Progress">In Progress</button>
-        <button type="button" class="filter-chip" data-chip-status="Resolved">Resolved</button>
+    <div class="filter-chips" role="group" aria-label="Quick status filters" data-sliding-pills>
+        <button type="button" class="filter-chip active" data-chip-status="" data-pill-item>All</button>
+        <button type="button" class="filter-chip" data-chip-status="Submitted" data-pill-item>Submitted</button>
+        <button type="button" class="filter-chip" data-chip-status="In Progress" data-pill-item>In Progress</button>
+        <button type="button" class="filter-chip" data-chip-status="Resolved" data-pill-item>Resolved</button>
     </div>
 
     <div class="filter-results-text" id="filterResultsText" aria-live="polite">
@@ -161,7 +162,7 @@
                     data-category="{{ c.category }}">
 
                     <td>
-                        <span class="reference-number">
+                        <span class="reference-number ref-code">
                             CMP-{{ "%05d"|format(c.complaint_id) }}
                         </span>
                     </td>
@@ -176,7 +177,7 @@
 
                     <td>
                         {% if c.priority == 'High' %}
-                            <span class="priority-badge priority-high">High</span>
+                            <span class="priority-badge priority-high status-pulse-urgent">High</span>
                         {% elif c.priority == 'Low' %}
                             <span class="priority-badge priority-low">Low</span>
                         {% else %}
@@ -191,7 +192,7 @@
                             </span>
                         {% elif c.status == 'In Progress' %}
                             <span class="status-badge status-progress">
-                                <span class="status-dot"></span> In Progress
+                                <span class="status-dot status-pulse-active"></span> In Progress
                             </span>
                         {% elif c.status == 'Resolved' %}
                             <span class="status-badge status-resolved">
@@ -209,7 +210,7 @@
                     </td>
 
                     <td>
-                        <span class="date-label">{{ c.created_at }}</span>
+                        <span class="date-label sla-timestamp">{{ c.created_at }}</span>
                     </td>
 
                     <td>
@@ -272,3 +273,6 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 {% endblock %}
+```[cite: 15]
+
+---

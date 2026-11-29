@@ -19,16 +19,16 @@
 </div>
 
 {% if surges %}
-<div class="alert alert-danger border-danger shadow-sm mb-4" role="alert">
+<div class="alert alert-danger border-danger shadow-sm mb-4 stagger-card" role="alert">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
         <strong>🚨 Anomaly Detection: Active Unresolved Surge{{ 's' if surges|length > 1 else '' }}</strong>
-        <span class="badge bg-danger">Active unresolved (24h) vs 14-day rolling baseline</span>
+        <span class="badge bg-danger status-pulse-urgent">Active unresolved (24h) vs 14-day rolling baseline</span>
     </div>
     <ul class="mb-0 ps-3">
         {% for s in surges %}
         <li class="mb-1">
-            <strong>{{ s.category }}</strong> ({{ s.severity }}): <strong>{{ s.recent_24h }}</strong> active unresolved complaint{{ 's' if s.recent_24h > 1 else '' }} in last 24h
-            vs. <strong>{{ s.baseline_daily }}/day</strong> baseline ({{ s.multiplier }}× · z={{ s.z_score }})
+            <strong>{{ s.category }}</strong> ({{ s.severity }}): <strong class="ref-code">{{ s.recent_24h }}</strong> active unresolved complaint{{ 's' if s.recent_24h > 1 else '' }} in last 24h
+            vs. <strong class="ref-code">{{ s.baseline_daily }}/day</strong> baseline (<span class="ref-code">{{ s.multiplier }}× · z={{ s.z_score }}</span>)
             {% if s.top_topics %}
                 — Active Keywords: <span class="font-monospace">{{ s.top_topics|join(', ') }}</span>
             {% endif %}
@@ -40,38 +40,38 @@
 
 <div class="row g-3 mb-4">
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-blue">▤</div>
             <p class="summary-label">Total Complaints</p>
-            <h2 class="summary-number">{{ total_complaints }}</h2>
+            <h2 class="summary-number kpi-value">{{ total_complaints }}</h2>
             <p class="summary-note">All recorded complaints</p>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-green">✓</div>
             <p class="summary-label">Resolved</p>
-            <h2 class="summary-number">{{ resolved_complaints }}</h2>
+            <h2 class="summary-number kpi-value">{{ resolved_complaints }}</h2>
             <p class="summary-note">Successfully resolved</p>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-amber">◷</div>
             <p class="summary-label">Pending / In Progress</p>
-            <h2 class="summary-number">{{ pending_complaints }}</h2>
+            <h2 class="summary-number kpi-value">{{ pending_complaints }}</h2>
             <p class="summary-note">Still requiring attention</p>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-purple">%</div>
             <p class="summary-label">Resolution Rate</p>
-            <h2 class="summary-number">{{ resolution_rate }}%</h2>
+            <h2 class="summary-number kpi-value">{{ resolution_rate }}%</h2>
             <p class="summary-note">Of all recorded complaints</p>
         </div>
     </div>
@@ -80,7 +80,7 @@
 
 <div class="row g-4 mb-4">
 
-    <div class="col-12 col-lg-5">
+    <div class="col-12 col-lg-5 stagger-card">
         <div class="content-card h-100">
             <div class="content-card-header">
                 <div>
@@ -99,7 +99,7 @@
         </div>
     </div>
 
-    <div class="col-12 col-lg-7">
+    <div class="col-12 col-lg-7 stagger-card">
         <div class="content-card h-100">
             <div class="content-card-header">
                 <div>
@@ -120,7 +120,7 @@
 
 </div>
 
-<div class="content-card mb-4">
+<div class="content-card mb-4 stagger-card">
     <div class="content-card-header">
         <div>
             <h2 class="content-title">Monthly Complaint Trends</h2>
@@ -326,3 +326,6 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 {% endblock %}
+```[cite: 17]
+
+---

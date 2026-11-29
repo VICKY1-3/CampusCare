@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="row justify-content-center mt-5">
+<div class="auth-mesh-bg row justify-content-center mt-5">
     <div class="col-md-6 col-lg-5">
-        <div class="card shadow border-0 rounded-4 p-4">
+        <div class="card shadow border-0 rounded-4 p-4 stagger-card">
             <div class="text-center mb-4">
                 <div class="mb-2">
                     <i class="bi bi-shield-lock-fill text-primary fs-1"></i>
@@ -11,31 +11,22 @@
                 <p class="text-muted small">Select your portal to log in</p>
             </div>
 
-            <!-- Role Selection Tabs -->
-            <ul class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded-3" id="loginTabs" role="tablist">
+            <!-- Role Selection Tabs with Sliding Pill -->
+            <ul class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded-3" id="loginTabs" role="tablist" data-sliding-pills>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active rounded-3 py-2 fw-semibold" id="student-tab" data-bs-toggle="tab" data-bs-target="#student-pane" type="button" role="tab">Student</button>
+                    <button class="nav-link active rounded-3 py-2 fw-semibold" id="student-tab" data-bs-toggle="tab" data-bs-target="#student-pane" type="button" role="tab" data-pill-item>Student</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-3 py-2 fw-semibold" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin-pane" type="button" role="tab">Admin</button>
+                    <button class="nav-link rounded-3 py-2 fw-semibold" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin-pane" type="button" role="tab" data-pill-item>Admin</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-3 py-2 fw-semibold" id="committee-tab" data-bs-toggle="tab" data-bs-target="#committee-pane" type="button" role="tab">Committee</button>
+                    <button class="nav-link rounded-3 py-2 fw-semibold" id="committee-tab" data-bs-toggle="tab" data-bs-target="#committee-pane" type="button" role="tab" data-pill-item>Committee</button>
                 </li>
             </ul>
 
-            <!-- Flash Messages -->
-            {% with messages = get_flashed_messages() %}
-              {% if messages %}
-                <div class="alert alert-danger py-2 small" role="alert">
-                  {{ messages[0] }}
-                </div>
-              {% endif %}
-            {% endwith %}
-
             <!-- Tab Content -->
             <div class="tab-content" id="loginTabsContent">
-                
+
                 <!-- 1. STUDENT LOGIN FORM -->
                 <div class="tab-pane fade show active" id="student-pane" role="tabpanel">
                     <form method="POST" action="{{ url_for('login') }}">
@@ -119,3 +110,6 @@ document.querySelectorAll(".toggle-password").forEach((button) => {
 });
 </script>
 {% endblock %}
+```[cite: 16]
+
+---

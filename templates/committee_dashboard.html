@@ -1,3 +1,4 @@
+```html
 {% extends "base.html" %}
 
 {% block title %}Committee Dashboard | CampusCare{% endblock %}
@@ -26,42 +27,42 @@
 <!-- Summary cards -->
 <div class="row g-3 mb-4">
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-blue">▤</div>
             <p class="summary-label">Assigned Escalations</p>
-            <h2 class="summary-number">{{ escalations|length }}</h2>
+            <h2 class="summary-number kpi-value">{{ escalations|length }}</h2>
             <p class="summary-note">Total cases assigned to you</p>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-amber">◷</div>
             <p class="summary-label">Awaiting Review</p>
-            <h2 class="summary-number">
+            <h2 class="summary-number kpi-value">
                 {{ escalations|selectattr('status', 'in', ['Pending', 'Referred to Committee'])|list|length }}
             </h2>
             <p class="summary-note">Ready to start review</p>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-purple">↻</div>
             <p class="summary-label">Under Review / Decided</p>
-            <h2 class="summary-number">
+            <h2 class="summary-number kpi-value">
                 {{ escalations|selectattr('status', 'in', ['Under Review', 'Decision Issued'])|list|length }}
             </h2>
             <p class="summary-note">Active committee cases</p>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
-        <div class="summary-card">
+    <div class="col-6 col-xl-3 stagger-card">
+        <div class="summary-card kpi-card">
             <div class="summary-icon icon-green">✓</div>
             <p class="summary-label">Closed</p>
-            <h2 class="summary-number">
+            <h2 class="summary-number kpi-value">
                 {{ escalations|selectattr('status', 'equalto', 'Closed')|list|length }}
             </h2>
             <p class="summary-note">Completed escalations</p>
@@ -81,7 +82,7 @@
             </p>
         </div>
 
-        <span class="total-pill">
+        <span class="total-pill ref-code">
             {{ escalations|length }} records
         </span>
     </div>
@@ -105,14 +106,14 @@
                 {% for item in escalations %}
                 <tr>
                     <td>
-                        <span class="reference-number">
+                        <span class="reference-number ref-code">
                             ESC-{{ "%05d"|format(item.escalation_id) }}
                         </span>
                     </td>
 
                     <td>
                         <div class="complaint-title">{{ item.complaint_title }}</div>
-                        <small class="text-muted">CMP-{{ "%05d"|format(item.complaint_id) }}</small>
+                        <small class="text-muted ref-code">CMP-{{ "%05d"|format(item.complaint_id) }}</small>
                     </td>
 
                     <td>
@@ -131,7 +132,7 @@
                             </span>
                         {% elif item.complaint_status == 'In Progress' %}
                             <span class="status-badge status-progress">
-                                <span class="status-dot"></span> In Progress
+                                <span class="status-dot status-pulse-active"></span> In Progress
                             </span>
                         {% elif item.complaint_status == 'Resolved' %}
                             <span class="status-badge status-resolved">
@@ -155,7 +156,7 @@
                             </span>
                         {% elif item.status == 'Under Review' %}
                             <span class="status-badge status-progress">
-                                <span class="status-dot"></span> Under Review
+                                <span class="status-dot status-pulse-active"></span> Under Review
                             </span>
                         {% elif item.status in ['Decision Issued', 'Closed'] %}
                             <span class="status-badge status-resolved">
@@ -248,3 +249,4 @@
 </div>
 
 {% endblock %}
+```[cite: 19]
