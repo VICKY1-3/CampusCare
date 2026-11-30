@@ -1,6 +1,38 @@
-
 document.addEventListener("DOMContentLoaded", function () {
     const EASE_OUT_CUBIC = (t) => 1 - Math.pow(1 - t, 3);
+
+    /* 0A. Option 1: Glassmorphic Curtain Splash (once per session or via ?launch=1) */
+    const splash = document.getElementById("campusLaunchSplash");
+    if (splash) {
+        const params = new URLSearchParams(window.location.search);
+        const forceLaunch = params.get("launch") === "1";
+        const alreadyLaunched = sessionStorage.getItem("campuscare_launched") === "1";
+
+        if (forceLaunch || !alreadyLaunched) {
+            splash.hidden = false;
+            sessionStorage.setItem("campuscare_launched", "1");
+
+            setTimeout(() => {
+                splash.classList.add("is-leaving");
+                setTimeout(() => {
+                    splash.remove();
+                }, 600);
+            }, 1500);
+        } else {
+            splash.remove();
+        }
+    }
+
+    /* 0B. Option 3: Subtle Cursor Spotlight Glow on Auth Screens */
+    const authWrapper = document.querySelector(".auth-mesh-bg");
+    if (authWrapper) {
+        window.addEventListener("pointermove", (e) => {
+            const x = ((e.clientX / window.innerWidth) * 100).toFixed(1);
+            const y = ((e.clientY / window.innerHeight) * 100).toFixed(1);
+            authWrapper.style.setProperty("--spot-x", `${x}%`);
+            authWrapper.style.setProperty("--spot-y", `${y}%`);
+        }, { passive: true });
+    }
 
     /* 1. Animated KPI Number Counters (supports integers & percentages like "58%") */
     function animateCounter(el, duration = 700) {
