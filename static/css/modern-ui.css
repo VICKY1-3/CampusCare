@@ -137,7 +137,7 @@ a:hover .arrow-nudge,
   transform: translateX(4px);
 }
 
-/* 7. Sliding Pill Indicator (Login Tabs & Filter Chips) */
+/* 7. Sliding Pill Indicator (Filter Chips & Clean Bootstrap Nav Tabs) */
 .sliding-pill-group {
   position: relative;
   display: inline-flex;
@@ -162,6 +162,17 @@ a:hover .arrow-nudge,
   position: relative;
   z-index: 1;
   transition: color 0.2s ease;
+}
+
+.nav-pills .sliding-pill-glider {
+  display: none !important;
+}
+.nav-pills .nav-link {
+  transition: background-color 0.24s var(--ease-spring), color 0.2s ease, transform 0.2s var(--ease-spring);
+}
+.nav-pills .nav-link.active {
+  background-color: #2563eb;
+  color: #ffffff;
 }
 
 /* 8. AI Assistant Banner Diagonal Shimmer */

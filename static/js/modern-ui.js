@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
     const EASE_OUT_CUBIC = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -48,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
         btn.innerHTML = btn.innerHTML.replace(/([→↗])/g, '<span class="arrow-nudge">$1</span>');
     });
 
-    /* 3. Sliding Pill Indicator for Login Role Tabs & Filter Chips */
+    /* 3. Sliding Pill Indicator for Filter Chips (excludes Bootstrap .nav-pills) */
     function initSlidingPillGroup(container, itemSelector, activeSelector) {
         if (!container) return;
         const items = Array.from(container.querySelectorAll(itemSelector));
@@ -91,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    document.querySelectorAll("[data-sliding-pills]").forEach((group) => {
+    document.querySelectorAll("[data-sliding-pills]:not(.nav-pills)").forEach((group) => {
         initSlidingPillGroup(group, "[data-pill-item]", ".active");
     });
 
