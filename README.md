@@ -1,45 +1,44 @@
-# CampusCare — College Complaint Management System
+# CampusCare — Intelligent Campus Grievance Redressal & SLA Analytics System
 
-CampusCare is a web-based College Complaint Management System developed using Python Flask and PostgreSQL. It provides a centralized platform for students to submit complaints and administrators to review, manage, and track their resolution.
+CampusCare is a full-stack web-based campus grievance redressal, service-level tracking, and institutional analytics platform built with **Python (Flask)**, **PostgreSQL (Psycopg 3)**, and **Scikit-Learn**. It provides a centralized, role-based portal for verified students, administrators, and Grievance Committee members to submit, triage, corroborate, escalate, and resolve campus complaints.
 
-## Features
+## Key Features
 
 ### Student Portal
-- Student registration and login
-- Submit complaints with a title, description, and category
-- View submitted complaints and their current status
-- View administrator remarks and complaint updates
+- **Roster-Verified Registration:** Validates student sign-ups against the pre-approved college roster (`approved_students`) with row-level locking and security audit logging.
+- **Intelligent Complaint Submission:** Automatically routes grievances to the responsible department, assigns calibrated priority tiers (`High`, `Medium`, `Low`), and sets enforceable SLA deadlines (`48h`, `96h`, `168h`).
+- **24-Hour Duplicate Detection & Upvoting:** Checks active same-category tickets using TF-IDF bigram cosine similarity (with keyword-overlap fallback) so students can upvote and subscribe to existing issues instead of creating duplicates.
+- **Escalation Appeals & Audit Timeline:** Track status updates, admin remarks, AI insights, and submit formal escalation appeals to the Grievance Committee.
 
-### Admin Portal
-- Secure administrator login
-- View and manage student complaints
-- Update complaint statuses: Submitted, In Progress, Resolved, and Rejected
-- Add remarks when updating complaints
-- View complaint statistics and analytics
+### Administrator Portal
+- **Operations & SLA Tracker:** Search and filter complaints by title, reference ID, student, department, status, or category.
+- **Dynamic SLA Breach Risk Scoring (0–100):** Evaluates elapsed SLA window time, priority weight, peer upvotes, and active escalations to highlight `OVERDUE` and high-risk tickets.
+- **Active Unresolved Surge Detection:** Compares active unresolved complaints from the past 24 hours against a 14-day rolling baseline to surface emerging campus outages and top trending keywords.
+- **Escalation Review & Direct Referral:** Review student escalation appeals or refer complex cases directly to active Grievance Committee members.
 
-### Analytics Dashboard
-- Total complaint count
-- Resolved and pending complaint statistics
-- Complaint distribution by status
-- Complaint distribution by category
-- Monthly complaint submission trends
-- Resolution rate
+### Grievance Committee Portal
+- **Role-Isolated Review Workspace:** View assigned escalations with complete complaint context and chronological audit history.
+- **Governed State Machine:** Transition cases through `Pending` → `Referred to Committee` → `Under Review` → `Decision Issued` → `Closed`, enforcing corrective action verification (`action_completed`) before closing `Action Required` rulings.
+
+### Analytics & Reporting Dashboard
+- Live KPI cards (Total, Resolved, Pending/In Progress, and Resolution Rate)
+- Active unresolved surge anomaly alerts with multiplier and z-score metrics
+- Interactive Chart.js visualizations (Status Doughnut, Category Bar, and 6-Month Historical Trend Line) with dark/light theme synchronization
 
 ## Technologies Used
 
-- **Backend:** Python, Flask
-- **Database:** PostgreSQL
-- **Frontend:** HTML, CSS, JavaScript
-- **Charts:** Chart.js
-- **Database Driver:** Psycopg
-- **Authentication:** Flask sessions and Werkzeug password hashing
-- **Development Environment:** Visual Studio Code
+- **Backend:** Python 3, Flask, Gunicorn
+- **Database:** PostgreSQL, Psycopg 3 (`psycopg[binary]`)
+- **Machine Learning & NLP:** Scikit-Learn (`TfidfVectorizer`, `MultinomialNB`, `cosine_similarity`) with deterministic regex fallbacks
+- **Security & Rate Limiting:** Werkzeug password hashing, session-based RBAC, Flask-Limiter (`429` protection), and `security_audit_logs`
+- **Frontend:** HTML5, CSS3, Bootstrap 5, Jinja2, Chart.js v4.4.1 (with Light/Dark mode support)
 
 ## Project Structure
 
 ```text
-Collage_Complaint_Management/
+CampusCare/
 ├── app.py
+├── Procfile
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
@@ -51,124 +50,12 @@ Collage_Complaint_Management/
 │   ├── new_complaint.html
 │   ├── complaint_detail.html
 │   ├── admin_dashboard.html
-│   └── admin_analytics.html
+│   ├── admin_analytics.html
+│   ├── committee_dashboard.html
+│   └── 429.html
 └── static/
-    └── css/
-        └── style.css
-```
-
-The `venv/` folder contains the local Python virtual environment and should not be committed to Git.
-
-## Prerequisites
-
-Install the following before running the application:
-
-- Python 3
-- PostgreSQL
-- Git
-- A code editor such as Visual Studio Code
-
-## Installation and Setup
-
-### 1. Clone the repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Collage_Complaint_Management
-```
-
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL.
-
-### 2. Create and activate a virtual environment
-
-On Windows PowerShell:
-
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-```
-
-### 3. Install dependencies
-
-```powershell
-pip install -r requirements.txt
-```
-
-### 4. Create the PostgreSQL database
-
-Open PostgreSQL using pgAdmin and create a database named:
-
-```text
-campuscare_db
-```
-
-Use your own PostgreSQL username and password.
-
-### 5. Configure the database connection
-
-Set the database connection string in your PowerShell terminal:
-
-```powershell
-$env:DATABASE_URL = "postgresql://postgres:YOUR_PASSWORD@localhost:5432/campuscare_db"
-```
-
-Replace `YOUR_PASSWORD` with your local PostgreSQL password. Do not publish your real password or connection string.
-
-For a persistent or deployed setup, use environment variables or a properly configured `.env` file that is excluded from Git.
-
-### 6. Initialize the database tables
-
-```powershell
-flask --app app init-db
-```
-
-### 7. Create an administrator account
-
-```powershell
-flask --app app create-admin
-```
-
-Follow the prompts to enter the administrator's name, email, and password.
-
-### 8. Start the application
-
-```powershell
-python app.py
-```
-
-Open the following address in your browser:
-
-http://127.0.0.1:5000
-
-## Complaint Statuses
-
-| Status | Description |
-|---|---|
-| Submitted | The complaint has been received. |
-| In Progress | The complaint is being handled. |
-| Resolved | The complaint has been resolved. |
-| Rejected | The complaint has been rejected. |
-
-## Security Notes
-
-- Passwords are stored as hashes rather than plain text.
-- Student and administrator access is role-based.
-- Database credentials and Flask secret keys must be configured privately.
-- Never commit passwords, `.env` files, database dumps, or local database files to a public repository.
-
-## Future Improvements
-
-- Email notifications for complaint updates
-- Complaint priority levels
-- File attachments and supporting images
-- Advanced search and filtering
-- Improved mobile responsiveness
-- Automated testing
-
-## Project Purpose
-
-CampusCare was developed as an academic mini-project to demonstrate web application development, database integration, authentication, role-based access, CRUD operations, and data visualization.
-
-## License
-
-This project is intended for educational purposes. Add a suitable open-source license if you decide to distribute it publicly.
+    ├── css/
+    │   ├── style.css
+    │   └── modern-ui.css
+    └── js/
+        └── modern-ui.js

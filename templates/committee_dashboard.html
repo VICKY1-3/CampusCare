@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Committee Dashboard | CampusCare{% endblock %}
@@ -92,19 +91,19 @@
             <thead>
                 <tr>
                     <th>Escalation</th>
-                    <th style="min-width: 220px;">Complaint</th>
+                    <th style="min-width: 210px;">Complaint</th>
                     <th>Student</th>
                     <th>Category</th>
                     <th>Complaint Status</th>
                     <th>Escalation Status</th>
-                    <th style="min-width: 220px;">Reason</th>
-                    <th style="min-width: 220px;">Actions</th>
+                    <th style="min-width: 200px;">Reason</th>
+                    <th style="min-width: 240px;">Actions</th>
                 </tr>
             </thead>
 
             <tbody>
                 {% for item in escalations %}
-                <tr>
+                <tr class="complaint-row">
                     <td>
                         <span class="reference-number ref-code">
                             ESC-{{ "%05d"|format(item.escalation_id) }}
@@ -158,6 +157,10 @@
                             <span class="status-badge status-progress">
                                 <span class="status-dot status-pulse-active"></span> Under Review
                             </span>
+                        {% elif item.status == 'Decision Issued' and not item.action_completed %}
+                            <span class="status-badge status-progress">
+                                <span class="status-dot status-pulse-active"></span> Action Pending
+                            </span>
                         {% elif item.status in ['Decision Issued', 'Closed'] %}
                             <span class="status-badge status-resolved">
                                 <span class="status-dot"></span> {{ item.status }}
@@ -177,7 +180,7 @@
 
                     <td>
                         <div class="d-flex flex-column gap-2">
-                            <a class="btn btn-view text-center"
+                            <a class="btn btn-view w-100 text-center"
                                href="{{ url_for('complaint_detail', complaint_id=item.complaint_id) }}">
                                 View Details →
                             </a>
@@ -219,7 +222,24 @@
                             </form>
                             {% endif %}
 
-                            {% if item.status == 'Decision Issued' %}
+                            {% if item.status == 'Decision Issued' and not item.action_completed %}
+                            <form method="POST"
+                                  action="{{ url_for('committee_update_escalation', escalation_id=item.escalation_id) }}"
+                                  class="p-2 border rounded committee-decision-box">
+                                <label class="form-label small fw-bold mb-1">Corrective Action Verification</label>
+                                <textarea name="completion_notes"
+                                          class="form-control form-control-sm mb-2"
+                                          rows="2"
+                                          maxlength="1000"
+                                          required
+                                          placeholder="Record corrective action completion notes..."></textarea>
+
+                                <input type="hidden" name="action" value="complete_action">
+                                <button type="submit" class="btn btn-sm btn-warning w-100 fw-semibold">
+                                    Mark Action Completed
+                                </button>
+                            </form>
+                            {% elif item.status == 'Decision Issued' %}
                             <form method="POST"
                                   action="{{ url_for('committee_update_escalation', escalation_id=item.escalation_id) }}">
                                 <input type="hidden" name="action" value="close">

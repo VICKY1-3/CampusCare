@@ -15,6 +15,12 @@
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06);
   --card-shadow-hover: 0 4px 10px rgba(37, 99, 235, 0.06), 0 14px 30px -6px rgba(15, 23, 42, 0.10);
   --row-hover-bg: rgba(37, 99, 235, 0.035);
+
+  /* Soft Spotlight & Surface Sheen variables (Light Mode) */
+  --sheen-spot-color: rgba(37, 99, 235, 0.065);
+  --sheen-sweep-color: rgba(255, 255, 255, 0.55);
+  --sheen-row-spot: rgba(37, 99, 235, 0.08);
+  --sheen-row-wash: rgba(37, 99, 235, 0.035);
 }
 
 [data-bs-theme="dark"] {
@@ -24,6 +30,12 @@
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px -4px rgba(0, 0, 0, 0.45);
   --card-shadow-hover: 0 6px 14px rgba(59, 130, 246, 0.14), 0 16px 32px -6px rgba(0, 0, 0, 0.55);
   --row-hover-bg: rgba(59, 130, 246, 0.08);
+
+  /* Soft Spotlight & Surface Sheen variables (Dark Mode) */
+  --sheen-spot-color: rgba(96, 165, 250, 0.11);
+  --sheen-sweep-color: rgba(255, 255, 255, 0.09);
+  --sheen-row-spot: rgba(96, 165, 250, 0.14);
+  --sheen-row-wash: rgba(59, 130, 246, 0.08);
 }
 
 /* 1. Refined Typography */
@@ -75,10 +87,12 @@ td:first-child span {
   transition: background 0.15s ease-out;
 }
 
-/* 4. Soft Layered Shadows & Hairline Borders on Cards */
+/* 4. Soft Layered Shadows, Hairline Borders & Surface Sheen on Cards */
 .kpi-card,
 .surface-card,
 .card {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--card-border) !important;
   box-shadow: var(--card-shadow) !important;
   transition:
@@ -87,10 +101,55 @@ td:first-child span {
     border-color 0.25s ease;
 }
 
+.kpi-card::before,
+.surface-card::before,
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  background:
+    radial-gradient(340px circle at var(--sheen-x, 50%) var(--sheen-y, 35%), var(--sheen-spot-color), transparent 70%),
+    linear-gradient(125deg, transparent 22%, var(--sheen-sweep-color) 50%, transparent 78%);
+  transition: opacity 0.28s ease;
+}
+
+.kpi-card:hover::before,
+.surface-card:hover::before,
+.card:hover::before {
+  opacity: 1;
+}
+
+.kpi-card > *,
+.surface-card > *,
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .kpi-card:hover {
   transform: translateY(-3px);
   border-color: rgba(37, 99, 235, 0.35) !important;
   box-shadow: var(--card-shadow-hover) !important;
+}
+
+/* Soft Spotlight & Surface Sheen on Complaint / Escalation Rows */
+.complaint-row,
+.admin-complaint-row,
+.table tbody tr {
+  position: relative;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.complaint-row:hover,
+.admin-complaint-row:hover,
+.table tbody tr:hover {
+  background:
+    radial-gradient(460px circle at var(--row-sheen-x, 50%) 50%, var(--sheen-row-spot), transparent 72%),
+    linear-gradient(90deg, transparent 0%, var(--sheen-sweep-color) 50%, transparent 100%),
+    var(--sheen-row-wash);
 }
 
 /* 5. Staggered Page-Load Entrance */
@@ -119,14 +178,7 @@ td:first-child span {
   animation: fadeSlideUp 0.42s var(--ease-spring) forwards;
 }
 
-/* 6. Table Row Hover & Arrow Nudge */
-.table tbody tr {
-  transition: background-color 0.18s ease;
-}
-.table tbody tr:hover {
-  background-color: var(--row-hover-bg);
-}
-
+/* 6. Arrow Nudge */
 .btn-arrow .arrow,
 a:hover .arrow-nudge,
 .btn:hover .arrow-nudge {
@@ -308,6 +360,10 @@ a:hover .arrow-nudge,
   background: rgba(245, 158, 11, 0.14);
   color: #d97706;
 }
+.campus-toast-info .campus-toast-icon {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+}
 
 .campus-toast-msg {
   flex: 1;
@@ -328,6 +384,7 @@ a:hover .arrow-nudge,
 .campus-toast-success .campus-toast-progress { background: #10b981; }
 .campus-toast-danger .campus-toast-progress  { background: #ef4444; }
 .campus-toast-warning .campus-toast-progress { background: #f59e0b; }
+.campus-toast-info .campus-toast-progress    { background: #2563eb; }
 
 /* =========================================================
    Option 1: Glassmorphic Curtain Splash Reveal
@@ -483,9 +540,17 @@ a:hover .arrow-nudge,
   .campus-toast,
   .launch-splash-emblem,
   .launch-live-pill::after,
-  .launch-live-dot {
+  .launch-live-dot,
+  .timeline-connector-animated,
+  .launch-splash-bar-fill {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .kpi-card::before,
+  .surface-card::before,
+  .card::before {
+    display: none !important;
   }
 }
