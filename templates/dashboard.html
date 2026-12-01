@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Student Dashboard | CampusCare{% endblock %}
@@ -159,7 +158,8 @@
                     data-title="{{ c.title|lower }}"
                     data-reference="CMP-{{ '%05d'|format(c.complaint_id) }}"
                     data-status="{{ c.status }}"
-                    data-category="{{ c.category }}">
+                    data-category="{{ c.category }}"
+                    data-urgency="{{ 'urgent' if c.priority == 'High' and c.status in ['Submitted', 'In Progress'] else 'standard' }}">
 
                     <td>
                         <span class="reference-number ref-code">

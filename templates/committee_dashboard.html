@@ -103,7 +103,15 @@
 
             <tbody>
                 {% for item in escalations %}
-                <tr class="complaint-row">
+                {% if item.status == 'Decision Issued' and not item.action_completed %}
+                    {% set esc_urgency = 'urgent' %}
+                {% elif item.status in ['Pending', 'Referred to Committee', 'Under Review'] %}
+                    {% set esc_urgency = 'warning' %}
+                {% else %}
+                    {% set esc_urgency = 'standard' %}
+                {% endif %}
+
+                <tr class="complaint-row" data-urgency="{{ esc_urgency }}">
                     <td>
                         <span class="reference-number ref-code">
                             ESC-{{ "%05d"|format(item.escalation_id) }}

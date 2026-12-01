@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Admin Dashboard | CampusCare{% endblock %}
@@ -178,6 +177,18 @@
 
             <tbody>
             {% for c in complaints %}
+                {% set is_active = c.status in ['Submitted', 'In Progress'] %}
+                {% set is_overdue = is_active and c.sla_due_at and c.sla_due_at < now_utc %}
+                {% set risk_level = c.sla_risk.level if c.sla_risk else '' %}
+                {% set has_esc = c.sla_risk.has_escalation if c.sla_risk else false %}
+                {% if is_active and (is_overdue or c.priority == 'High' or risk_level == 'Critical') %}
+                    {% set row_urgency = 'urgent' %}
+                {% elif is_active and (has_esc or risk_level == 'High') %}
+                    {% set row_urgency = 'warning' %}
+                {% else %}
+                    {% set row_urgency = 'standard' %}
+                {% endif %}
+
                 <tr class="admin-complaint-row"
                     data-title="{{ c.title|lower }}"
                     data-reference="CMP-{{ '%05d'|format(c.complaint_id) }}"
@@ -185,7 +196,8 @@
                     data-email="{{ c.student_email|lower }}"
                     data-department="{{ c.routed_department|lower }}"
                     data-status="{{ c.status }}"
-                    data-category="{{ c.category }}">
+                    data-category="{{ c.category }}"
+                    data-urgency="{{ row_urgency }}">
 
                     <td>
                         <span class="reference-number ref-code">
@@ -218,10 +230,10 @@
 
                     <td>
                         {% if c.sla_due_at %}
-                            <div class="small fw-semibold sla-timestamp {% if c.status in ['Submitted', 'In Progress'] and c.sla_due_at < now_utc %}text-danger{% else %}text-muted{% endif %}">
+                            <div class="small fw-semibold sla-timestamp {% if is_overdue %}text-danger{% else %}text-muted{% endif %}">
                                 ⏳ {{ c.sla_due_at.strftime('%d %b %Y, %H:%M') }}
                             </div>
-                            {% if c.status in ['Submitted', 'In Progress'] and c.sla_due_at < now_utc %}
+                            {% if is_overdue %}
                                 <span class="badge bg-danger bg-opacity-10 text-danger border border-danger mt-1 font-monospace status-pulse-urgent">OVERDUE</span>
                             {% endif %}
                         {% else %}
@@ -332,6 +344,3 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 {% endblock %}
-```[cite: 18]
-
----
