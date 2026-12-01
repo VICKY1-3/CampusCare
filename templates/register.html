@@ -20,13 +20,23 @@
             <span>CampusCare</span>
         </div>
 
+        <!-- Animated Student Badge -->
+        <div class="role-emblem-stage register-student-stage mx-auto mb-3" id="registerStudentStage" data-active-role="student">
+            <div class="role-emblem-halo"></div>
+            <div class="role-emblem-item is-active is-floating">
+                <img src="{{ url_for('static', filename='images/student.png') }}"
+                     alt="Student Registration Icon"
+                     class="role-emblem-img">
+            </div>
+        </div>
+
         <div class="auth-heading">
             <p class="section-eyebrow">JOIN CAMPUSCARE</p>
             <h1>Create your account</h1>
             <p>Register to submit and track college complaints.</p>
         </div>
 
-        <form method="post">
+        <form method="post" id="studentRegisterForm">
             <div class="mb-3">
                 <label for="name" class="form-label">Full name</label>
                 <input
@@ -117,4 +127,25 @@
 
     </div>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("studentRegisterForm");
+    const stage = document.getElementById("registerStudentStage");
+    if (!form || !stage) return;
+
+    const inputs = Array.from(form.querySelectorAll("input[required]"));
+
+    function updateStudentBadgeState() {
+        const allValid = inputs.every((input) => input.value.trim().length > 0 && input.checkValidity());
+        stage.classList.toggle("is-ready", allValid);
+    }
+
+    inputs.forEach((input) => {
+        input.addEventListener("focus", () => stage.classList.add("is-focused"));
+        input.addEventListener("blur", () => stage.classList.remove("is-focused"));
+        input.addEventListener("input", updateStudentBadgeState);
+    });
+});
+</script>
 {% endblock %}

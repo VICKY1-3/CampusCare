@@ -4,29 +4,52 @@
     <div class="col-md-6 col-lg-5">
         <div class="card shadow border-0 rounded-4 p-4 stagger-card">
             <div class="text-center mb-4">
-                <div class="mb-2">
-                    <i class="bi bi-shield-lock-fill text-primary fs-1"></i>
+                <!-- Animated Role Emblem Switcher -->
+                <div class="role-emblem-stage mx-auto mb-3" id="loginRoleStage" data-active-role="student">
+                    <div class="role-emblem-halo"></div>
+
+                    <div class="role-emblem-item is-active" data-role-emblem="student">
+                        <img src="{{ url_for('static', filename='images/student.png') }}"
+                             alt="Student Portal Icon"
+                             class="role-emblem-img">
+                    </div>
+
+                    <div class="role-emblem-item" data-role-emblem="admin">
+                        <img src="{{ url_for('static', filename='images/admin.png') }}"
+                             alt="Admin Portal Icon"
+                             class="role-emblem-img">
+                    </div>
+
+                    <div class="role-emblem-item" data-role-emblem="committee">
+                        <img src="{{ url_for('static', filename='images/committee.png') }}"
+                             alt="Committee Portal Icon"
+                             class="role-emblem-img">
+                    </div>
                 </div>
+
                 <div class="mb-3">
                     <span class="launch-live-pill">
                         <span class="launch-live-dot"></span>
                         v1.0 Live · AI-Powered Grievance Portal
                     </span>
                 </div>
-                <h3 class="fw-bold text-body">CampusCare</h3>
-                <p class="text-muted small">Select your portal to log in</p>
+
+                <h3 class="fw-bold text-body mb-1">CampusCare</h3>
+                <p class="text-muted small mb-0 role-subtitle" id="loginRoleSubtitle">
+                    Student Portal · Submit and track your campus complaints
+                </p>
             </div>
 
             <!-- Role Selection Tabs -->
             <ul class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded-3" id="loginTabs" role="tablist" data-sliding-pills>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active rounded-3 py-2 fw-semibold" id="student-tab" data-bs-toggle="tab" data-bs-target="#student-pane" type="button" role="tab" data-pill-item>Student</button>
+                    <button class="nav-link active rounded-3 py-2 fw-semibold" id="student-tab" data-bs-toggle="tab" data-bs-target="#student-pane" data-role-target="student" type="button" role="tab" data-pill-item>Student</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-3 py-2 fw-semibold" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin-pane" type="button" role="tab" data-pill-item>Admin</button>
+                    <button class="nav-link rounded-3 py-2 fw-semibold" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin-pane" data-role-target="admin" type="button" role="tab" data-pill-item>Admin</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-3 py-2 fw-semibold" id="committee-tab" data-bs-toggle="tab" data-bs-target="#committee-pane" type="button" role="tab" data-pill-item>Committee</button>
+                    <button class="nav-link rounded-3 py-2 fw-semibold" id="committee-tab" data-bs-toggle="tab" data-bs-target="#committee-pane" data-role-target="committee" type="button" role="tab" data-pill-item>Committee</button>
                 </li>
             </ul>
 
@@ -106,12 +129,52 @@
 </div>
 
 <script>
-document.querySelectorAll(".toggle-password").forEach((button) => {
-    button.addEventListener("click", () => {
-        const input = button.closest(".input-group").querySelector(".password-field");
-        const isPassword = input.type === "password";
-        input.type = isPassword ? "text" : "password";
-        button.textContent = isPassword ? "Hide" : "Show";
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".toggle-password").forEach((button) => {
+        button.addEventListener("click", () => {
+            const input = button.closest(".input-group").querySelector(".password-field");
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            button.textContent = isPassword ? "Hide" : "Show";
+        });
+    });
+
+    const stage = document.getElementById("loginRoleStage");
+    const subtitle = document.getElementById("loginRoleSubtitle");
+    const emblems = document.querySelectorAll("[data-role-emblem]");
+    const roleButtons = document.querySelectorAll("[data-role-target]");
+
+    const roleCaptions = {
+        student: "Student Portal · Submit and track your campus complaints",
+        admin: "Admin Portal · Triage tickets, monitor SLAs, and manage routing",
+        committee: "Committee Portal · Review escalated cases and issue decisions"
+    };
+
+    function switchRoleEmblem(role) {
+        if (!stage || !role) return;
+        stage.dataset.activeRole = role;
+
+        emblems.forEach((item) => {
+            const match = item.dataset.roleEmblem === role;
+            item.classList.toggle("is-active", match);
+        });
+
+        stage.classList.remove("is-popping");
+        void stage.offsetWidth;
+        stage.classList.add("is-popping");
+
+        if (subtitle && roleCaptions[role]) {
+            subtitle.classList.add("is-switching");
+            setTimeout(() => {
+                subtitle.textContent = roleCaptions[role];
+                subtitle.classList.remove("is-switching");
+            }, 130);
+        }
+    }
+
+    roleButtons.forEach((btn) => {
+        btn.addEventListener("shown.bs.tab", () => switchRoleEmblem(btn.dataset.roleTarget));
+        btn.addEventListener("click", () => switchRoleEmblem(btn.dataset.roleTarget));
     });
 });
 </script>

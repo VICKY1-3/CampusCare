@@ -604,6 +604,131 @@ a:hover .arrow-nudge,
   animation: pulseGreen 2s infinite;
 }
 
+/* =========================================================
+   Animated Role Logos (Login Switcher & Student Register)
+   ========================================================= */
+.role-emblem-stage {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.08), rgba(99, 102, 241, 0.12));
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  box-shadow:
+    0 10px 24px -8px rgba(37, 99, 235, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition:
+    background 0.35s var(--ease-spring),
+    border-color 0.35s var(--ease-spring),
+    box-shadow 0.35s var(--ease-spring),
+    transform 0.35s var(--ease-spring);
+}
+
+[data-bs-theme="dark"] .role-emblem-stage {
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.16), rgba(99, 102, 241, 0.20));
+  border-color: rgba(96, 165, 250, 0.28);
+  box-shadow:
+    0 12px 28px -8px rgba(15, 23, 42, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.role-emblem-stage[data-active-role="admin"] {
+  background: linear-gradient(145deg, rgba(147, 51, 234, 0.10), rgba(217, 70, 239, 0.14));
+  border-color: rgba(168, 85, 247, 0.32);
+  box-shadow: 0 10px 24px -8px rgba(147, 51, 234, 0.30);
+}
+
+.role-emblem-stage[data-active-role="committee"] {
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.10), rgba(14, 165, 233, 0.14));
+  border-color: rgba(56, 189, 248, 0.32);
+  box-shadow: 0 10px 24px -8px rgba(14, 165, 233, 0.28);
+}
+
+.register-student-stage.is-focused {
+  transform: translateY(-2px) scale(1.04) rotate(-2deg);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+.register-student-stage.is-ready {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(37, 99, 235, 0.12));
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 10px 26px -6px rgba(16, 185, 129, 0.32);
+}
+
+.role-emblem-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 28px;
+  border: 1px dashed rgba(37, 99, 235, 0.24);
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-spring), border-color 0.35s ease;
+}
+
+.role-emblem-stage[data-active-role="admin"] .role-emblem-halo {
+  border-color: rgba(168, 85, 247, 0.32);
+}
+
+.role-emblem-stage[data-active-role="committee"] .role-emblem-halo {
+  border-color: rgba(14, 165, 233, 0.32);
+}
+
+.role-emblem-item {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.76) translateY(8px) rotate(-6deg);
+  pointer-events: none;
+  transition:
+    opacity 0.28s var(--ease-spring),
+    transform 0.38s var(--ease-spring);
+}
+
+.role-emblem-item.is-active {
+  opacity: 1;
+  transform: scale(1) translateY(0) rotate(0deg);
+}
+
+.role-emblem-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.16));
+}
+
+@keyframes roleEmblemPop {
+  0%   { transform: scale(0.92); }
+  55%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.role-emblem-stage.is-popping {
+  animation: roleEmblemPop 0.38s var(--ease-spring);
+}
+
+@keyframes studentFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-4px) rotate(1.5deg); }
+}
+
+.role-emblem-item.is-floating {
+  animation: studentFloat 3.2s ease-in-out infinite;
+}
+
+.role-subtitle {
+  min-height: 1.35rem;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.role-subtitle.is-switching {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
 /* Respect Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .stagger-card,
@@ -616,7 +741,9 @@ a:hover .arrow-nudge,
   .launch-live-pill::after,
   .launch-live-dot,
   .timeline-connector-animated,
-  .launch-splash-bar-fill {
+  .launch-splash-bar-fill,
+  .role-emblem-stage.is-popping,
+  .role-emblem-item.is-floating {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
